@@ -1,0 +1,24 @@
+/* Preferencia de reducción de movimiento 
+Desactivar transiciones en .card y .mensaje, y evitar transform en :hover
+*/
+
+/* Preferencia de alto contraste 
+cambia estas variables
+    En tema light:
+    bg-body: #fff
+    text-main: #000
+    badge-bg: #000
+    badge-text: #fff
+    msg-bg / msg-bg-fallback: #000
+    msg-text: #fff
+
+    En tema dark:
+    bg-body: #000
+    text-main: #fff
+    badge-bg: #ff0
+    badge-text: #000
+    msg-bg / msg-bg-fallback: #fff
+    msg-text: #000
+
+    además de lo que pone el enunciado
+*/

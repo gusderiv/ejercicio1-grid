@@ -1,0 +1,64 @@
+{
+    "plugins": [
+        "stylelint-use-nesting"
+    ],
+    "extends": [
+        "stylelint-config-standard"
+    ],
+    "rules": {
+        "no-descending-specificity": null,
+        "rule-empty-line-before": null,
+        "at-rule-no-unknown": [
+            true,
+            {
+                "ignoreAtRules": [
+                    "function"
+                ]
+            }
+        ],
+        "function-no-unknown": [
+            true,
+            {
+                "ignoreFunctions": [
+                    "if",
+                    "/^--/"
+                ]
+            }
+        ],
+        "declaration-property-value-no-unknown": [
+            true,
+            {
+                "ignoreProperties": {
+                    "/.+/": [
+                        "/--espacio/"
+                    ]
+                }
+            }
+        ],
+        "declaration-property-unit-allowed-list": {
+            "/(^border)/": [
+                "px",
+                "%",
+                "rem",
+                "em"
+            ],
+            "/^font-size|^padding|^gap|^margin/": [
+                "rem",
+                "em"
+            ]
+        },
+        "unit-allowed-list": [
+            "%",
+            "vw",
+            "px",
+            "rem",
+            "vh",
+            "fr",
+            "em",
+            "s",
+            "deg"
+        ],
+        "max-nesting-depth": 4,
+        "csstools/use-nesting": "always"
+    }
+}

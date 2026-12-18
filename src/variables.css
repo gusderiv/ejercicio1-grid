@@ -1,0 +1,40 @@
+:root{
+    color-scheme: light dark;
+
+    --bg-body: light-dark(#f8fafc ,  #0f172a);
+    --text-main: light-dark(#14532d ,  #f8fafc);
+    --borde-normal: light-dark(#15803d ,  #4ade80);
+    --borde-destacado: light-dark( #b91c1c ,  #facc15);
+    --shadow-card: light-dark( rgb(0 0 0 / 15%) ,  rgb(0 0 0 / 40%));
+    --badge-bg: light-dark(rgb(185 28 28 / 92%) ,  rgb(220 38 38 / 92%));
+    --badge-text: light-dark(#fff , #f8fafc);
+    --msg-bg: light-dark(rgb(20 83 45 / 65%) ,  rgb(15 23 42 / 65%));
+    --msg-bg-fallback: light-dark(rgb(20 83 45 / 92%) , rgb(15 23 42 / 92%));
+    --msg-text: #fff;
+    --font-main: 'Segoe UI', system-ui, sans-serif;
+
+    interpolate-size: allow-keywords;
+}
+
+
+
+/* Fuentes */
+
+/*
+    font-main: 'Segoe UI', system-ui, sans-serif;
+*/
+
+/* Colores adaptables (usa el método de light / dark) */
+
+/*
+    bg-body: light #f8fafc / dark #0f172a
+    text-main: light #14532d / dark #f8fafc
+    borde-normal: light #15803d / dark #4ade80
+    borde-destacado: light #b91c1c / dark #facc15
+    shadow-card: light rgb(0 0 0 / 15%) / dark rgb(0 0 0 / 40%)
+    badge-bg: light rgb(185 28 28 / 92%) / dark rgb(220 38 38 / 92%)
+    badge-text: light #fff / dark #f8fafc
+    msg-bg: light rgb(20 83 45 / 65%) / dark rgb(15 23 42 / 65%)
+    msg-bg-fallback: light rgb(20 83 45 / 92%) / dark rgb(15 23 42 / 92%)
+    msg-text: #fff
+*/

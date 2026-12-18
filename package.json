@@ -1,0 +1,21 @@
+{
+  "name": "ejercicio1-grid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "prestart": "npm run lint:css"
+  },
+  "devDependencies": {
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-use-nesting": "^6.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-stylelint": "^6.3.0"
+  }
+}
