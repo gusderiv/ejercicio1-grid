@@ -6,12 +6,15 @@
 
 body{
     font-family: var(--font-main);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     background-color: var(--bg-body);
     color: var(--text-main);
     min-height: 100vh;
     padding: 2rem 2rem 0;
+
+    display: grid;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     gap: 2rem;
 }
+                                                    

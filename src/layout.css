@@ -1,48 +1,97 @@
 main {
-    display: grid;
-    flex-grow: 1;
     max-width: 1600px;
-    align-content: start;
-    grid-template-columns: repeat(auto-fit, minmax(220px , 1fr));
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     grid-auto-rows: 220px;
     grid-auto-flow: dense;
     gap: 1.5rem;
+
+     & .tall{
+        grid-row:span 2;
+    }
+
+    & .wide{
+        grid-column: span 2;
+    }
+
+ @media (width < 768px) {
+       
+           grid-template-columns: repeat(1, 1fr);
+
+            & .tall{
+              grid-row: auto;  
+            }
+            
+            & .wide{
+                grid-column: auto;
+            }
+    }
+    
+   
+
 }
 
-.tall{
-    grid-row: span 2;
+footer{
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    border-top: 2px solid var(--borde-normal);
+    font-size: 0.9rem;
+
 }
 
-.wide{
-    grid-column: span 2;
-}
+   
+
 
 .card {
     /* box-shadow: 0 4px 15px TODO: COLOR shadow-card; */
-    border: 5px solid var(--borde-normal);
-    box-shadow: 0 4px 15px var(--shadow-card);
     display: grid;
-    grid-template-rows:minmax(0,  1fr);
-    border-radius: 10px;
+    grid-template-rows: minmax(0, 1fr);
+    border-radius: 2rem;
     overflow: hidden;
+
+    box-shadow: 0 4px 15px var(--shadow-card);
     filter: grayscale(0.8);
 
-    --destacada: no;
+    & > :is(img, .mensaje, .badge){
+        grid-row: 1;
+        grid-column: 1;
+       
+
+        
+        
+    }
+    
+    & > .badge{
+            place-self: start end;
+            padding: 0.5rem;
+            margin: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background-color: var(--badge-bg);
+            color:var(--badge-text);
+        }
+
+    --destacada:no;
+
+    &.destacada {
+        --destacada: si;
+    }
+
     border: if(
-        style(--destacada:si): 5px solid var(--borde-destacado);
-        else: 5px solid var(--borde-normal)
-    );   
-    @supports not (
-        border: if(
-            style(--destacada: si): 5px solid red; 
-            else: 5px solid blue)
-            )
-            {
-                &.destacada{
-                    border: 5px solid var(--borde-destacado);
-                }
-            }
-            &.destacada {
-                --destacada: si; 
-            }
+    style(--destacada:si): 4px solid var(--borde-destacado);
+    else: 5px solid var(--borde-normal)
+    );
+}
+
+@supports not (border: if(style(--destacada: si): 5px solid red; else: 5px solid blue)){
+    .card{
+        border: 5px solid var(--borde-normal);
+
+        &.destacada {
+    border: 4px solid var(--borde-destacado);
+    }
+}
 }
