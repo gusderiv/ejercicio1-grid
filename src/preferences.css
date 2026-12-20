@@ -1,3 +1,35 @@
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card > .mensaje {
+        transition: none;
+    }
+
+    .card:hover > img {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --bg-body: light-dark(#fff, #000);
+        --text-main: light-dark(#000, #fff);
+        --badge-bg: light-dark(#000, #ff0);
+        --badge-text: light-dark(#fff, #000);
+        --msg-bg: light-dark(#000, #fff);
+        --msg-bg-fallback: light-dark(#000, #fff);
+        --msg-text: light-dark(#fff, #000);
+    }
+
+    .card {
+        filter: none;
+        border-color: var(--text-main);
+    }
+
+    .card > .badge {
+        border: 2px solid var(--badge-text);
+    }
+}
+
 /* Preferencia de reducción de movimiento 
 Desactivar transiciones en .card y .mensaje, y evitar transform en :hover
 */

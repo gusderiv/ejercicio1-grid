@@ -51,8 +51,12 @@ footer{
     border-radius: 2rem;
     overflow: hidden;
 
+    cursor: pointer;
+
     box-shadow: 0 4px 15px var(--shadow-card);
     filter: grayscale(0.8);
+
+    transition: filter 0.3s ease, transform 0.3s ease;
 
     & > :is(img, .mensaje, .badge){
         grid-row: 1;
@@ -62,6 +66,10 @@ footer{
         
         
     }
+
+    &.pendiente{
+        pointer-events: none;
+        }
     
     & > .badge{
             place-self: start end;
@@ -72,18 +80,68 @@ footer{
             font-weight: bold;
             background-color: var(--badge-bg);
             color:var(--badge-text);
-        }
+        } 
+        
+        
+
+    & > .mensaje{
+        place-self: end start;
+        height: 0;
+        padding: 0.5rem;
+        overflow: hidden;
+
+        backdrop-filter: blur(8px);
+        background-color: var(--msg-bg);
+        transition: height 0.4s ease, padding 0.4s ease;
+
+
+
+
+    }
+
+    & > img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
 
     --destacada:no;
 
     &.destacada {
         --destacada: si;
     }
+    
+   
 
     border: if(
     style(--destacada:si): 4px solid var(--borde-destacado);
     else: 5px solid var(--borde-normal)
     );
+
+
+    &:hover{
+    
+    filter: grayscale(0);
+
+    & >img {
+        transform: scale(1.03);
+    }
+
+    & > .mensaje{
+        height: auto;
+        padding: 1rem;
+    }
+
+    }
+
+    
+
+}
+
+
+
+@supports not (backdrop-filter: blur(8px)) { 
+    .card > .mensaje { background-color: var(--msg-bg-fallback); } 
 }
 
 @supports not (border: if(style(--destacada: si): 5px solid red; else: 5px solid blue)){
